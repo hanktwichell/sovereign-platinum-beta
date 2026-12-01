@@ -31,7 +31,9 @@
   // compresses the file reports the compressed size while the browser hands over the uncompressed bytes, so a buffer
   // of that size overflowed ("offset is out of bounds").
   async function fetchPatch(url, onProgress) {
-    const res = await fetch(url);
+    // Every build's patches keep the same names, so the browser must check the server each time: a patch kept from an
+    // earlier build doesn't make this one and fails the check after patching.
+    const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error('the patch could not be downloaded (' + res.status + ')');
     const total = Number(res.headers.get('content-length')) || 0;
     if (!res.body) return new Uint8Array(await res.arrayBuffer());
@@ -118,7 +120,7 @@
       const out = await VCDiff.vcdiff(rom, patch, f => show('info', 'Applying the patch…', f));
       show('info', 'Verifying the result…');
       if (await VCDiff.sha1(out) !== RELEASE.sha1) {
-        show('err', 'The patched file didn’t verify. Try again, or download the patch below and apply it with ROM Patcher JS.');
+        show('err', 'The patched file didn’t match this build, so it wasn’t saved. Reload the page and try again, or download the patch below and apply it with ROM Patcher JS.');
         return;
       }
       save(out, RELEASE.name);
