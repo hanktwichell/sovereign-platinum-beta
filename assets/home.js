@@ -27,22 +27,32 @@
     if (progress !== undefined) bar.style.width = Math.round(progress * 100) + '%';
   };
 
+  // The patch arrives in pieces, joined at the end. Content-Length is only a guide for the progress bar: a server that
+  // compresses the file reports the compressed size while the browser hands over the uncompressed bytes, so a buffer
+  // of that size overflowed ("offset is out of bounds").
   async function fetchPatch(url, onProgress) {
     const res = await fetch(url);
     if (!res.ok) throw new Error('the patch could not be downloaded (' + res.status + ')');
     const total = Number(res.headers.get('content-length')) || 0;
-    if (!res.body || !total) return new Uint8Array(await res.arrayBuffer());
-    const out = new Uint8Array(total);
+    if (!res.body) return new Uint8Array(await res.arrayBuffer());
     const reader = res.body.getReader();
+    const parts = [];
     let at = 0;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
-      out.set(value, at);
+      parts.push(value);
       at += value.length;
-      onProgress(at / total);
+      if (total) onProgress(Math.min(at / total, 0.99));
     }
-    return at === total ? out : out.subarray(0, at);
+    const out = new Uint8Array(at);
+    let pos = 0;
+    for (const part of parts) {
+      out.set(part, pos);
+      pos += part.length;
+    }
+    onProgress(1);
+    return out;
   }
 
   function save(bytes, name) {
