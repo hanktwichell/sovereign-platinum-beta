@@ -7,14 +7,14 @@
 <meta name="description" content="Report a bug or send feedback on the Pokémon Sovereign Platinum beta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="./"><span class="brand-mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 14 8 8 14.5 2 8z" stroke="#e9d9a8" stroke-width="1.6"/><path d="M8 5 11 8 8 11 5 8z" fill="#e9d9a8"/></svg></span>Sovereign Platinum <small>Beta</small></a>
+    <a class="brand" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 18.5 10 10 18.5 1.5 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6.2 13.8 10 10 13.8 6.2 10z" fill="#a5822e"/></svg>Sovereign Platinum <span>Beta</span></a>
     <nav class="nav" aria-label="Main">
       <a href="./">Download</a>
       <a href="docs.html">Documentation</a>
@@ -25,14 +25,14 @@
 </header>
 
 <main>
-  <div class="wrap" style="max-width:760px">
+  <div class="wrap">
+    <div style="max-width:760px">
     <section class="page-head">
-      <p class="eyebrow">Feedback</p>
       <h1>Tell us what you found</h1>
       <p class="lede">Bugs, balance, sprites, or just what you thought of it. The more detail you give, the faster we can track it down.</p>
     </section>
 
-    <form class="card form" id="feedback" action="https://formsubmit.co/40866eaebcc0dcf5ae04912e14b31e4c" method="POST" enctype="multipart/form-data">
+    <form class="form" id="feedback" action="https://formsubmit.co/40866eaebcc0dcf5ae04912e14b31e4c" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="_subject" id="subject" value="Sovereign Platinum beta feedback">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://hanktwichell.github.io/sovereign-platinum-beta/thanks.html">
@@ -50,7 +50,7 @@
         </div>
       </fieldset>
 
-      <div class="grid grid-2" style="gap:22px">
+      <div class="pair">
         <div class="field">
           <label for="type">Type<span class="req" aria-hidden="true">*</span></label>
           <select id="type" name="Type" required>
@@ -88,7 +88,7 @@
 
       <div class="field">
         <label for="where">Where in the game</label>
-        <input type="text" id="where" name="Location" placeholder="e.g. Goldenrod City Gym, after the second badge">
+        <input type="text" id="where" name="Location" placeholder="Goldenrod City Gym, after the second badge">
       </div>
 
       <div class="field">
@@ -97,7 +97,7 @@
       </div>
 
       <div class="field">
-        <span style="font-weight:600;font-size:15px">Attachments</span>
+        <span class="label" id="attach-label">Attachments</span>
         <p class="hint">Screenshots, a short video or your save file, up to about 5 MB each. For a longer video, paste a link below.</p>
         <div class="files">
           <div class="file-row">
@@ -120,7 +120,7 @@
         <input type="url" id="videolink" name="Video link" placeholder="https://">
       </div>
 
-      <div class="grid grid-2" style="gap:22px">
+      <div class="pair">
         <div class="field">
           <label for="name">Name or handle</label>
           <input type="text" id="name" name="Name" autocomplete="nickname">
@@ -145,19 +145,20 @@
       </div>
 
       <div class="form-foot">
-        <p>Your report, attachments and any contact details you give are emailed to the developer. Leave out anything personal you don't want to share.</p>
+        <p>Your report, attachments and any contact details you give are emailed to the developer. Leave out anything personal you don’t want to share.</p>
         <button class="btn btn-primary" type="submit" id="send">Send feedback</button>
       </div>
     </form>
+    </div>
   </div>
 </main>
 
 <dialog id="save-prompt" aria-labelledby="save-title">
   <form method="dialog">
     <div class="dlg-body">
-      <h2 id="save-title" style="font-size:19px">Add your save file?</h2>
-      <p>With your save we can load the game right where you were and see the problem ourselves. It's optional, but it helps a lot.</p>
-      <p class="small muted" style="margin:0">Look for a .sav or .dsv file next to your game, or in your emulator's battery or saves folder.</p>
+      <h2 id="save-title">Add your save file?</h2>
+      <p>With your save we can load the game right where you were and see the problem ourselves. It’s optional, but it helps a lot.</p>
+      <p class="small muted">Look for a .sav or .dsv file next to your game, or in your emulator’s battery or saves folder.</p>
     </div>
     <div class="btn-row">
       <button class="btn" value="skip">Send without it</button>
@@ -169,7 +170,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>Sovereign Platinum is a free fan project, not affiliated with Nintendo, Creatures, or GAME FREAK. Pokémon © Nintendo, Creatures, GAME FREAK.</p>
-    <p>Built on Pokémon Platinum, HeartGold and SoulSilver · Johto and Kanto inspired by Drayano's Sacred Gold and Storm Silver</p>
+    <p>Built on Pokémon Platinum, HeartGold and SoulSilver. Johto and Kanto draw on Drayano’s Sacred Gold and Storm Silver.</p>
   </div>
 </footer>
 <script src="assets/feedback.js"></script>
