@@ -6,7 +6,7 @@
   const RELEASE = {
     name: 'Pokemon Sovereign Platinum Beta.nds',
     version: 'V0.1.0.0',
-    sha1: 'b061f8cb1e34680b8b1f9b3445780255e68f3e65',
+    sha1: '768f031504468cc13c282b12a9866821467d7113',
   };
   const DUMPS = {
     '0862ec35b24de5c7e2dcb88c9eea0873110d755c': { label: 'Platinum (US) Rev 1', patch: 'patches/SovereignPlatinum-Beta-Rev1.xdelta' },
