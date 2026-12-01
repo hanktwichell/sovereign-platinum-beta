@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback — Sovereign Platinum Beta</title>
+<meta name="description" content="Report a bug or send feedback on the Pokémon Sovereign Platinum beta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="brand-mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 14 8 8 14.5 2 8z" stroke="#e9d9a8" stroke-width="1.6"/><path d="M8 5 11 8 8 11 5 8z" fill="#e9d9a8"/></svg></span>Sovereign Platinum <small>Beta</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Download</a>
+      <a href="docs.html">Documentation</a>
+      <a href="feedback.html" aria-current="page">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="max-width:760px">
+    <section class="page-head">
+      <p class="eyebrow">Feedback</p>
+      <h1>Tell us what you found</h1>
+      <p class="lede">Bugs, balance, sprites or just your impressions: every report helps. The more detail, the faster we can find it.</p>
+    </section>
+
+    <form class="card form" id="feedback" action="https://formsubmit.co/hanktwichell40@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" id="subject" value="Sovereign Platinum beta feedback">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://hanktwichell.github.io/sovereign-platinum-beta/thanks.html">
+      <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <fieldset class="field">
+        <legend>Category<span class="req" aria-hidden="true">*</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="Category" value="General" required checked><span>General</span></label>
+          <label class="chip"><input type="radio" name="Category" value="Bug"><span>Bug</span></label>
+          <label class="chip"><input type="radio" name="Category" value="Balance"><span>Balance</span></label>
+          <label class="chip"><input type="radio" name="Category" value="Suggestion"><span>Suggestion</span></label>
+          <label class="chip"><input type="radio" name="Category" value="Story and text"><span>Story and text</span></label>
+          <label class="chip"><input type="radio" name="Category" value="Documentation"><span>Documentation</span></label>
+        </div>
+      </fieldset>
+
+      <div class="grid grid-2" style="gap:22px">
+        <div class="field">
+          <label for="type">Type<span class="req" aria-hidden="true">*</span></label>
+          <select id="type" name="Type" required>
+            <option value="" disabled selected>Choose a type</option>
+            <option>Sprite</option>
+            <option>Battle</option>
+            <option>Animation</option>
+            <option>Map or overworld</option>
+            <option>Text or dialogue</option>
+            <option>Music or sound</option>
+            <option>Menu or interface</option>
+            <option>Items</option>
+            <option>Wild Pokémon</option>
+            <option>Trainer or boss</option>
+            <option>Crash or freeze</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="severity">Severity<span class="req" aria-hidden="true">*</span></label>
+          <select id="severity" name="Severity" required>
+            <option value="" disabled selected>How serious is it?</option>
+            <option>Game-breaking</option>
+            <option>Very high</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+            <option>Very low</option>
+            <option>Non-issue</option>
+            <option>Uncertain</option>
+          </select>
+          <p class="hint">Game-breaking: a crash, freeze or anything that stops you progressing.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="where">Where in the game</label>
+        <input type="text" id="where" name="Location" placeholder="e.g. Goldenrod City Gym, after the second badge">
+      </div>
+
+      <div class="field">
+        <label for="details">What happened<span class="req" aria-hidden="true">*</span></label>
+        <textarea id="details" name="Details" required placeholder="What did you do, what did you expect, and what happened instead? For a bug, the steps to make it happen again help most."></textarea>
+      </div>
+
+      <div class="field">
+        <span style="font-weight:600;font-size:15px">Attachments</span>
+        <p class="hint">Screenshots, a short video and your save file. Keep files small: about 5 MB each. For longer videos, paste a link below.</p>
+        <div class="files">
+          <div class="file-row">
+            <span class="file-name" id="shots-name">Screenshots<small>PNG or JPEG, several allowed</small></span>
+            <span class="btn file-pick">Choose<input type="file" name="attachment" id="shots" accept="image/*" multiple></span>
+          </div>
+          <div class="file-row">
+            <span class="file-name" id="video-name">Video<small>MP4 or WebM</small></span>
+            <span class="btn file-pick">Choose<input type="file" name="Video" id="video" accept="video/*"></span>
+          </div>
+          <div class="file-row">
+            <span class="file-name" id="save-name">Save file<small>.sav or .dsv from your emulator or flashcart</small></span>
+            <span class="btn file-pick">Choose<input type="file" name="Save file" id="save" accept=".sav,.dsv,.bin"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="videolink">Video link</label>
+        <input type="url" id="videolink" name="Video link" placeholder="https://">
+      </div>
+
+      <div class="grid grid-2" style="gap:22px">
+        <div class="field">
+          <label for="name">Name or handle</label>
+          <input type="text" id="name" name="Name" autocomplete="nickname">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+          <p class="hint">Optional. Only used to follow up on your report.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="platform">Playing on</label>
+        <select id="platform" name="Platform">
+          <option value="">Choose one (optional)</option>
+          <option>melonDS</option>
+          <option>DeSmuME</option>
+          <option>Another emulator</option>
+          <option>Flashcart on DS or 3DS</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-foot">
+        <p>Your report, attachments and contact details (if given) are emailed to the developer. Please don’t include personal information you don’t want to share.</p>
+        <button class="btn btn-primary" type="submit" id="send">Send feedback</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<dialog id="save-prompt" aria-labelledby="save-title">
+  <form method="dialog">
+    <div class="dlg-body">
+      <h2 id="save-title" style="font-size:19px">Add your save file?</h2>
+      <p>A save file lets us load your game exactly where you were and see the problem for ourselves. It’s optional, but it helps a lot.</p>
+      <p class="small muted" style="margin:0">Look for a .sav or .dsv file next to your game, or in your emulator’s battery or saves folder.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn" value="skip">Send without it</button>
+      <button class="btn btn-primary" value="attach">Attach save file</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Sovereign Platinum is a free fan project, not affiliated with Nintendo, Creatures or GAME FREAK. Pokémon © Nintendo, Creatures, GAME FREAK.</p>
+    <p>Johto and Kanto adapted from Drayano’s Sacred Gold · built on the pret decompilations</p>
+  </div>
+</footer>
+<script src="assets/feedback.js"></script>
+</body>
+</html>

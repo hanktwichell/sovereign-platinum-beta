@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign Platinum — Public Beta</title>
+<meta name="description" content="The public beta of Pokémon Sovereign Platinum: Johto, Kanto and Sinnoh in one game. Patch your own Platinum dump in the browser or download the patch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="brand-mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 14 8 8 14.5 2 8z" stroke="#e9d9a8" stroke-width="1.6"/><path d="M8 5 11 8 8 11 5 8z" fill="#e9d9a8"/></svg></span>Sovereign Platinum <small>Beta</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page">Download</a>
+      <a href="docs.html">Documentation</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="page-head">
+      <p class="eyebrow">Public beta · December 1, 2026 build</p>
+      <h1>Pokémon Sovereign Platinum</h1>
+      <p class="lede">Three regions in one adventure: start in Johto, cross Kanto and finish in Sinnoh. Patch your own copy of Pokémon Platinum right here in your browser, or download the patch to apply yourself.</p>
+      <ul class="facts">
+        <li>Johto, Kanto and Sinnoh</li>
+        <li>Pokémon from every generation</li>
+        <li>For Pokémon Platinum (US)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="patch-title">
+      <div class="card patcher">
+        <div>
+          <h2 id="patch-title">Patch in your browser</h2>
+          <p class="muted small" style="margin:0 0 20px">Your game file never leaves your computer: the patch is downloaded and applied on this page.</p>
+          <label class="drop" id="rom-drop">
+            <input type="file" id="rom-file" accept=".nds,application/octet-stream">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="color:var(--accent)"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <strong>Choose your Platinum .nds file</strong>
+            <span>or drop it here</span>
+          </label>
+          <div class="status" id="patch-status" role="status" aria-live="polite">
+            <span id="patch-text"></span>
+            <div class="progress" hidden><i id="patch-bar"></i></div>
+          </div>
+        </div>
+        <div class="patcher-side">
+          <ol class="steps">
+            <li><strong>Dump your cartridge</strong><p>Use your own Pokémon Platinum (US) cartridge, dumped with a modded DS, DSi or 3DS (for example with GodMode9i) or a cartridge dumper.</p></li>
+            <li><strong>Choose the file</strong><p>The page checks it against both US revisions and picks the matching patch automatically.</p></li>
+            <li><strong>Save the patched game</strong><p>The result is checked before it’s saved. Play it on melonDS, DeSmuME or a flashcart, with a new save file.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dl-title">
+      <div class="section-head">
+        <h2 id="dl-title">Download the patch</h2>
+        <p>Prefer to patch it yourself? Pick the patch that matches your dump’s revision.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card dl">
+          <div><h3>Platinum (US) Rev 1 <span class="badge">Most common</span></h3></div>
+          <dl class="dl-meta">
+            <dt>Your dump’s SHA-1</dt><dd class="mono">0862ec35b24de5c7e2dcb88c9eea0873110d755c</dd>
+            <dt>CRC32</dt><dd class="mono">69D628E8</dd>
+            <dt>Patch size</dt><dd>36.7 MB</dd>
+          </dl>
+          <div class="btn-row"><a class="btn btn-primary" href="patches/SovereignPlatinum-Beta-Rev1.xdelta" download>Download patch</a></div>
+        </div>
+        <div class="card dl">
+          <div><h3>Platinum (US) Rev 0</h3></div>
+          <dl class="dl-meta">
+            <dt>Your dump’s SHA-1</dt><dd class="mono">ce81046eda7d232513069519cb2085349896dec7</dd>
+            <dt>CRC32</dt><dd class="mono">9253921D</dd>
+            <dt>Patch size</dt><dd>36.7 MB</dd>
+          </dl>
+          <div class="btn-row"><a class="btn btn-primary" href="patches/SovereignPlatinum-Beta-Rev0.xdelta" download>Download patch</a></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Applying the patch</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Where</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>Any browser</td><td><a href="https://www.marcrobledo.com/RomPatcher.js/" rel="noopener">ROM Patcher JS</a>: choose your dump as the ROM and the .xdelta as the patch, then apply and save.</td></tr>
+              <tr><td>Windows</td><td>Delta Patcher: your dump as the original file, the .xdelta as the patch.</td></tr>
+              <tr><td>Command line</td><td><code>xdelta3 -d -s "Pokemon Platinum (US).nds" SovereignPlatinum-Beta-Rev1.xdelta "Sovereign Platinum.nds"</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin:14px 0 0">The patched game is 256 MB. Its SHA-1 should be <span class="mono">5c05d13f5af1a224068d13acf69fff1614e5e0f6</span>. A dump that matches neither revision isn’t a clean US Platinum and won’t patch.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="notes-title">
+      <div class="section-head"><h2 id="notes-title">Before you play</h2></div>
+      <div class="grid grid-3">
+        <div class="card"><h3>Start a new save</h3><p class="muted small" style="margin:0">Saves from Pokémon Platinum or earlier builds don’t carry over.</p></div>
+        <div class="card"><h3>Read the guide</h3><p class="muted small" style="margin:0">Where to go, what’s changed and where to find every Pokémon: <a href="docs.html">see the documentation</a>.</p></div>
+        <div class="card"><h3>Tell us what you find</h3><p class="muted small" style="margin:0">Bugs, balance, sprites, anything at all: <a href="feedback.html">send feedback</a>, with your save if you can.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Sovereign Platinum is a free fan project, not affiliated with Nintendo, Creatures or GAME FREAK. Pokémon © Nintendo, Creatures, GAME FREAK.</p>
+    <p>Johto and Kanto adapted from Drayano’s Sacred Gold · built on the pret decompilations</p>
+  </div>
+</footer>
+<script src="assets/vcdiff.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
