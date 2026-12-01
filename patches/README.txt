@@ -21,7 +21,7 @@ APPLYING
   - On Windows: Delta Patcher
   - Command line: xdelta3 -d -s "Pokemon Platinum (US).nds" SovereignPlatinum-Beta-Rev1.xdelta "Sovereign Platinum.nds"
 
-The patched game is 256 MB, SHA-1 31f05f48ae5431d4857567a84844b14386934f6d.
+The patched game is 256 MB, SHA-1 392e82d052d52688bbf7722fb483f5e695de7a7d.
 Play it on melonDS, DeSmuME, or a flashcart. Start a new save file.
 
 Pokemon (c) Nintendo, Creatures, GAME FREAK. A free fan project, not affiliated with them.
