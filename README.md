@@ -1,7 +1,7 @@
-# Sovereign Platinum — Public Beta
+# Sovereign Platinum beta site
 
-The beta test site for Pokémon Sovereign Platinum: the download (and an in-browser patcher for your own
-Pokémon Platinum (US) dump), the documentation, and the feedback form.
+The beta test site for Pokémon Sovereign Platinum. It has the download, a patcher that runs in the browser on your own
+Pokémon Platinum (US) dump, the documentation, and the feedback form.
 
 Live site: https://hanktwichell.github.io/sovereign-platinum-beta/
 
