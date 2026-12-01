@@ -29,10 +29,11 @@
 
   const setSubject = () => {
     const cat = form.querySelector('input[name="Category"]:checked');
+    const mode = form.querySelector('input[name="Game mode"]:checked');
     const type = document.getElementById('type').value;
     const sev = document.getElementById('severity').value;
     document.getElementById('subject').value =
-      'Sovereign Platinum beta: ' + [cat && cat.value, type, sev].filter(Boolean).join(' · ');
+      'Sovereign Platinum beta: ' + [cat && cat.value, mode && mode.value, type, sev].filter(Boolean).join(' · ');
   };
 
   form.addEventListener('submit', e => {
