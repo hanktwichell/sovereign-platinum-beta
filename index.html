@@ -63,7 +63,7 @@
           <label class="drop" id="rom-drop">
             <input type="file" id="rom-file" accept=".nds,application/octet-stream">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-            <strong>Choose your Platinum .nds file</strong>
+            <strong>Choose your Platinum or earlier beta .nds file</strong>
             <span>or drop it here</span>
           </label>
           <div class="status" id="patch-status" role="status" aria-live="polite">
@@ -73,7 +73,7 @@
         </div>
         <ol class="steps">
           <li><strong>Dump your cartridge</strong><p>Use your own Pokémon Platinum (US) cartridge, dumped with a modded DS, DSi or 3DS (for example with GodMode9i) or a cartridge dumper.</p></li>
-          <li><strong>Choose the file</strong><p>The page checks which US revision it is and picks the right patch.</p></li>
+          <li><strong>Choose the file</strong><p>A clean Platinum dump, or the game file from an earlier beta build to update it. The page works out which and picks the right patch.</p></li>
           <li><strong>Save the patched game</strong><p>The page checks the result before saving it. Play it on melonDS, DeSmuME or a flashcart, and start a new save.</p></li>
         </ol>
       </div>
@@ -111,14 +111,27 @@
             <caption>Applying the patch</caption>
             <thead><tr><th scope="col">Where</th><th scope="col">How</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Any browser</th><td><a href="https://www.marcrobledo.com/RomPatcher.js/" rel="noopener">ROM Patcher JS</a>: choose your dump as the ROM and the .xdelta as the patch, then apply and save it as “Pokémon Sovereign Platinum Beta.nds”.</td></tr>
-              <tr><th scope="row">Windows</th><td>Delta Patcher: your dump as the original file, the .xdelta as the patch. Name the result “Pokémon Sovereign Platinum Beta.nds”.</td></tr>
-              <tr><th scope="row">Command line</th><td><code>xdelta3 -d -s "Pokemon Platinum (US).nds" SovereignPlatinum-Beta-Rev1.xdelta "Pokémon Sovereign Platinum Beta.nds"</code><!-- human-web-design: allow punct.scare-quote — shell quoting of file names, not prose --></td></tr>
+              <tr><th scope="row">Any browser</th><td><a href="https://www.marcrobledo.com/RomPatcher.js/" rel="noopener">ROM Patcher JS</a>: choose your dump as the ROM and the .xdelta as the patch, then apply and save it as “Pokemon Sovereign Platinum Beta.nds”.</td></tr>
+              <tr><th scope="row">Windows</th><td>Delta Patcher: your dump as the original file, the .xdelta as the patch. Name the result “Pokemon Sovereign Platinum Beta.nds”.</td></tr>
+              <tr><th scope="row">Command line</th><td><code>xdelta3 -d -s "Pokemon Platinum (US).nds" SovereignPlatinum-Beta-Rev1.xdelta "Pokemon Sovereign Platinum Beta.nds"</code><!-- human-web-design: allow punct.scare-quote — shell quoting of file names, not prose --></td></tr>
             </tbody>
           </table>
         </div>
         <p class="after-table">The patched game is 256 MB. Its SHA-1 should be <span class="mono">b061f8cb1e34680b8b1f9b3445780255e68f3e65</span>. A dump that matches neither revision isn’t a clean US Platinum and won’t patch.</p>
       </div>
+    </section>
+
+    <section class="sheet" aria-labelledby="save-title">
+      <div class="sheet-label">
+        <h2 id="save-title">Keeping your save</h2>
+        <p>Updating to a new build</p>
+      </div>
+      <dl class="notes">
+        <div><dt>Your progress is its own file</dt><dd>The game keeps your progress in a save file (.sav, or .dsv in DeSmuME), separate from the game file. A new build doesn’t touch it.</dd></div>
+        <div><dt>Update the game file</dt><dd>Choose your earlier beta’s game file in the patcher above. It makes the new build under the same name, “Pokemon Sovereign Platinum Beta.nds”.</dd></div>
+        <div><dt>Put it in place of the old one</dt><dd>Same folder, same name, and your save file stays where it is. Emulators and flashcarts find the save by the game’s file name.</dd></div>
+        <div><dt>Check the release notes</dt><dd>Each build’s <a href="releases.html">release notes</a> say whether saves from the build before carry over. Back up your save file before updating.</dd></div>
+      </dl>
     </section>
 
     <section class="sheet" aria-labelledby="notes-title">

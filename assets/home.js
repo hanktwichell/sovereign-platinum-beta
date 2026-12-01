@@ -1,7 +1,11 @@
-// Home page: patch the player's own Pokémon Platinum (US) dump in the browser.
+// Home page: patch the player's own Pokémon Platinum (US) dump in the browser, or update an earlier beta build's
+// game file to this one. patches/updates.json lists the earlier builds: {SHA1: {version, patch, keepsSave}}, written
+// by tools/complete/update_beta_site.py with each release. The new file keeps the same name as every build's, so the
+// player's save file, named after the game, goes on working with it.
 (() => {
   const RELEASE = {
-    name: 'Pokémon Sovereign Platinum Beta.nds',
+    name: 'Pokemon Sovereign Platinum Beta.nds',
+    version: 'V0.1.0.0',
     sha1: 'b061f8cb1e34680b8b1f9b3445780255e68f3e65',
   };
   const DUMPS = {
@@ -52,6 +56,15 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
+  async function updates() {
+    try {
+      const res = await fetch('patches/updates.json', { cache: 'no-cache' });
+      return res.ok ? await res.json() : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
   let busy = false;
   async function run(file) {
     if (busy || !file) return;
@@ -67,8 +80,26 @@
         return;
       }
       const dump = DUMPS[digest];
+      const update = dump ? null : (await updates())[digest];
+      if (update) {
+        const what = 'Found your ' + update.version + ' game. Downloading the update to ' + RELEASE.version + '…';
+        show('info', what, 0);
+        const patch = await fetchPatch(update.patch, f => show('info', what, f));
+        show('info', 'Applying the update…', 0);
+        const out = await VCDiff.vcdiff(rom, patch, f => show('info', 'Applying the update…', f));
+        show('info', 'Verifying the result…');
+        if (await VCDiff.sha1(out) !== RELEASE.sha1) {
+          show('err', 'The updated file didn’t verify. Try again, or patch a clean Platinum dump instead.');
+          return;
+        }
+        save(out, RELEASE.name);
+        show('ok', 'Done: ' + RELEASE.version + ' is saving as “' + RELEASE.name + '”. ' + (update.keepsSave
+          ? 'Put it in place of your old game file, with the same name, and keep your save file beside it: your progress carries over.'
+          : 'Saves from ' + update.version + ' don’t carry over to this build, so start a new save.'));
+        return;
+      }
       if (!dump) {
-        show('err', 'This isn’t a clean Pokémon Platinum (US) dump (SHA-1 ' + digest + '). Use an untrimmed, unpatched dump of the US cartridge.');
+        show('err', 'This isn’t a clean Pokémon Platinum (US) dump or an earlier beta build the page knows (SHA-1 ' + digest + '). Use an untrimmed, unpatched dump of the US cartridge.');
         return;
       }
       show('info', 'Found ' + dump.label + '. Downloading the patch…', 0);
