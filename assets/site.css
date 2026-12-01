@@ -1,7 +1,6 @@
 /* Sovereign Platinum beta: shared styles
 
-   Direction: the printed manual from a DS game box. Ruled pages, a margin column of labels,
-   the game's screens at their own pixel size. One type family in three cuts (IBM Plex Serif
+   Direction: the printed manual from a DS game box. Ruled pages, a margin column of labels. One type family in three cuts (IBM Plex Serif
    for headings, Sans for text, Mono for the SHA-1s and file names the page is full of), warm
    paper neutrals, Platinum navy as the one accent, gold only for rules and small marks.
    Gold numerals use --gold-ink (4.5:1 on paper) and control edges --control (3:1), as small text and
@@ -119,14 +118,13 @@ h3 { font-size: 18px; line-height: 1.35; margin: 0 0 6px; }
 @media (max-width: 820px) { .sheet { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0 36px; } }
 
 /* ---- the three regions ---- */
-.regions { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(3, 256px); justify-content: space-between; gap: 32px; }
-.regions li { display: grid; gap: 10px; align-content: start; }
-.regions img { display: block; width: 256px; height: 192px; image-rendering: pixelated; border: 1px solid var(--rule-strong); background: #000; }
+.regions { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.regions li { display: grid; gap: 10px; align-content: start; border-top: 1px solid var(--rule-strong); padding-top: 16px; }
 .regions h2 { font-size: 21px; margin: 4px 0 0; display: flex; align-items: baseline; gap: 10px; }
 .regions h2 .n { font-family: var(--mono); font-size: 14px; font-weight: 400; color: var(--gold-ink); }
 .regions p { margin: 0; font-size: 15px; color: var(--ink-2); }
-@media (max-width: 920px) { .regions { grid-template-columns: repeat(2, 256px); justify-content: start; } }
-@media (max-width: 600px) { .regions { grid-template-columns: 256px; } }
+@media (max-width: 920px) { .regions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .regions { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---- buttons ---- */
 .btn {
