@@ -1,1 +1,7 @@
-{}
+{
+  "17fbbea9783c505e887e1405f6aa16fee71d3e8c": {
+    "version": "V0.1.0.0",
+    "patch": "patches/update-17fbbea9.xdelta",
+    "keepsSave": true
+  }
+}
