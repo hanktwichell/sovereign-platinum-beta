@@ -1,8 +1,8 @@
 // Home page: patch the player's own Pokémon Platinum (US) dump in the browser.
 (() => {
   const RELEASE = {
-    name: 'Pokemon Sovereign Platinum (Beta).nds',
-    sha1: '290bfe696d5b5b4fb70720bd6b289ec368f69bab',
+    name: 'Pokémon Sovereign Platinum Beta.nds',
+    sha1: 'e92c44dbf01d6b2932a744bda79a8402904faf70',
   };
   const DUMPS = {
     '0862ec35b24de5c7e2dcb88c9eea0873110d755c': { label: 'Platinum (US) Rev 1', patch: 'patches/SovereignPlatinum-Beta-Rev1.xdelta' },

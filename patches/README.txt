@@ -16,12 +16,12 @@ Both make the same game. Use the one that matches your dump:
 
 A dump that matches neither isn't a clean US Platinum and won't patch.
 
-APPLYING
+APPLYING (save the result as "Pokémon Sovereign Platinum Beta.nds")
   - In a browser: ROM Patcher JS (https://www.marcrobledo.com/RomPatcher.js/)
   - On Windows: Delta Patcher
-  - Command line: xdelta3 -d -s "Pokemon Platinum (US).nds" SovereignPlatinum-Beta-Rev1.xdelta "Sovereign Platinum.nds"
+  - Command line: xdelta3 -d -s "Pokemon Platinum (US).nds" SovereignPlatinum-Beta-Rev1.xdelta "Pokémon Sovereign Platinum Beta.nds"
 
-The patched game is 256 MB, SHA-1 290bfe696d5b5b4fb70720bd6b289ec368f69bab.
+The patched game is 256 MB, SHA-1 e92c44dbf01d6b2932a744bda79a8402904faf70.
 Play it on melonDS, DeSmuME, or a flashcart. Start a new save file.
 
 Pokemon (c) Nintendo, Creatures, GAME FREAK. A free fan project, not affiliated with them.
