@@ -8,5 +8,10 @@
     "version": "V0.1.0.1",
     "patch": "patches/update-4eac6bfc.xdelta",
     "keepsSave": true
+  },
+  "e812469a67c3808cb486215f35e4a4f8c3ad8721": {
+    "version": "V0.1.0.2",
+    "patch": "patches/update-e812469a.xdelta",
+    "keepsSave": true
   }
 }
