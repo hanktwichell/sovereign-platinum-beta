@@ -43,5 +43,10 @@
     "version": "V0.1.0.8",
     "patch": "patches/update-11d213f3.xdelta",
     "keepsSave": true
+  },
+  "ff0d1ba360bc1e0bd29d664ac3471b8ac54303ec": {
+    "version": "V0.1.0.9",
+    "patch": "patches/update-ff0d1ba3.xdelta",
+    "keepsSave": true
   }
 }

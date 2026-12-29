@@ -1,4 +1,4 @@
-Pokemon Sovereign Platinum - Public Beta (December 9, 2026 build)
+Pokemon Sovereign Platinum - Public Beta (December 29, 2026 build)
 =================================================================
 
 These are patches, not a game. Apply one to your own copy of Pokemon Platinum (US),
@@ -21,7 +21,7 @@ APPLYING (save the result as "Pokemon Sovereign Platinum Beta.nds")
   - On Windows: Delta Patcher
   - Command line: xdelta3 -d -s "Pokemon Platinum (US).nds" SovereignPlatinum-Beta-Rev1.xdelta "Pokemon Sovereign Platinum Beta.nds"
 
-The patched game is 256 MB, SHA-1 ff0d1ba360bc1e0bd29d664ac3471b8ac54303ec.
+The patched game is 256 MB, SHA-1 f401eb51ee369f125842f66264af20eb5e3c01aa.
 Play it on melonDS, DeSmuME, or a flashcart. Start a new save file.
 
 Pokemon (c) Nintendo, Creatures, GAME FREAK. A free fan project, not affiliated with them.
